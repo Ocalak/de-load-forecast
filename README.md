@@ -1,10 +1,12 @@
-# GridOps: Electrical Load Forecasting & Anomaly Detection
+# GridOps | Electricity Load Forecasting & Anomaly Detection
 
 ![Dashboard Demo](docs/dashboard_demo.webp)
 
-GridOps is an end-to-end Machine Learning pipeline and interactive FastAPI dashboard designed to forecast short-term electricity demand and detect grid anomalies in real-time. By leveraging multivariate weather data and dynamic model selection, the platform provides actionable, highly accurate predictions to optimize generations scheduling and improve grid stability.
+GridOps combines short-term German electricity demand forecasting with hourly monitoring and a FastAPI dashboard. It uses historical demand, weather and calendar features to compare models, generate forecasts and flag deviations between observed and predicted load.
 
-## 🚀 Key Features
+**Project focus:** applied time-series forecasting, model evaluation and automated data pipelines.
+
+## Key Features
 *   **Dynamic Model Selection**: Automatically trains, evaluates, and selects the best-performing model (Random Forest, XGBoost, Linear SGD) based on a rolling 15-day validation window.
 *   **Real-time Anomaly Detection**: Tracks actual vs. forecasted demand hourly, flagging significant deviations with calculated severity scores.
 *   **Explainable AI (SHAP)**: Understand which features (hour of day, temperature, historical lags) are driving the prediction in real-time.
@@ -12,7 +14,7 @@ GridOps is an end-to-end Machine Learning pipeline and interactive FastAPI dashb
 *   **Interactive Dashboard**: A responsive, dark-mode FastAPI monitoring UI featuring interactive charts, KPIs, and live health metrics.
 *   **Fully Automated Pipeline**: Uses APScheduler to fetch live weather data, monitor actuals hourly, and generate the 24-hour forward projection daily at 10:00 AM.
 
-## 🏗️ Architecture Stack
+## Architecture Stack
 *   **Backend / API**: FastAPI (Python)
 *   **Database**: PostgreSQL
 *   **Machine Learning**: Scikit-Learn, XGBoost, Pandas, Numpy
@@ -21,7 +23,7 @@ GridOps is an end-to-end Machine Learning pipeline and interactive FastAPI dashb
 
 ---
 
-## 📂 Repository Structure
+## Repository Structure
 ```text
 .
 ├── webapp/                 # FastAPI application, frontend static files, and APScheduler
@@ -45,7 +47,7 @@ GridOps is an end-to-end Machine Learning pipeline and interactive FastAPI dashb
 
 ---
 
-## 🛠️ Getting Started
+## Getting Started
 
 ### 1. Prerequisites
 Ensure you have Python 3.9+ and PostgreSQL installed on your machine.
@@ -81,19 +83,21 @@ Visit `http://localhost:8000` in your browser.
 
 ---
 
-## ☁️ Deploying to the Cloud (Render)
+## Deploying to the Cloud (Render)
 This repository includes a `render.yaml` Blueprint for single-click deployment.
 1. Create a free account on [Render](https://render.com/).
 2. Click **New +** -> **Blueprint**.
 3. Connect your GitHub repository.
-4. Render will automatically provision your PostgreSQL database and launch the FastAPI web service without any manual configuration!
+4. Review the blueprint, configure required secrets and database access, and check current hosting costs before deploying.
 
-## 📈 Performance Summary
-The pipeline was evaluated on historical German grid load data (DE). The pipeline dynamically selected the **Random Forest** algorithm, achieving:
+## Historical evaluation
+The original project evaluation on historical German grid load selected **Random Forest** and reported:
 *   **RMSE**: 1.8 GW
 *   **MAPE**: ~2.19%
 *   **R² Score**: 0.94
 
-## 🤝 Contributing
+These are historical project results, not a guarantee of future forecast accuracy. The evaluation period and reproducibility details should be documented before comparing them with other systems.
+
+## Contributing
 Contributions, issues, and feature requests are welcome! Feel free to check the issues page.
 
